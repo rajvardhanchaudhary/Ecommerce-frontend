@@ -1,0 +1,139 @@
+/* SearchBar.css */
+
+.searchbar-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.searchbar-input {
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 25px;
+  outline: none;
+  background-color: #f9fafb;
+  color: #1f2937;
+  transition: all 0.2s ease;
+  -webkit-appearance: none; /* iOS fix */
+}
+
+.searchbar-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Desktop: full width inside container */
+.searchbar-wrapper.desktop {
+  width: 100%;
+  max-width: 600px;
+}
+
+/* Mobile: take full width */
+.searchbar-wrapper.mobile {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Base mobile adjustment */
+@media (max-width: 768px) {
+  .searchbar-input {
+    padding: 8px 12px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Dropdown - Critical for visibility */
+.searchbar-suggestions {
+  position: absolute;
+    top: 111%;
+    left: -42px;
+    right: 0;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 9999;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transform: translateZ(0);
+    width: 312px;
+}
+
+.searchbar-suggestion {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  gap: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  min-height: 48px; /* Touch target ≥ 48px for mobile */
+}
+
+.searchbar-suggestion:hover,
+.searchbar-suggestion:focus {
+  background-color: #f0f9ff;
+}
+
+.suggestion-img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.suggestion-text {
+  flex: 1;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.95rem;
+}
+
+.searchbar-noresults {
+  padding: 14px;
+  color: #6b7280;
+  font-style: italic;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .searchbar-wrapper {
+    max-width: 100%;
+    padding: 0 8px;
+  }
+
+  .searchbar-input {
+    padding: 10px 14px;
+    font-size: 1rem;
+  }
+
+  .searchbar-suggestion {
+    padding: 12px 14px;
+    min-height: 52px;
+  }
+
+  .suggestion-img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .suggestion-text {
+    font-size: 0.95rem;
+  }
+}
+
+/* Ensure no parent clips the dropdown */
+.searchbar-wrapper {
+  overflow: visible !important;
+}

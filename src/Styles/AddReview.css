@@ -1,0 +1,337 @@
+.ar-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: ar-fadeIn 0.3s ease-out;
+}
+
+.ar-modal-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  cursor: pointer;
+}
+
+.ar-modal-container {
+  position: relative;
+  background: white;
+  border-radius: 23px;
+  padding: 0;
+  width: 56%;
+  max-width: 500px;
+  max-height: 92vh;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  animation: ar-slideUp 0.3s ease-out;
+}
+
+.ar-modal-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+  padding: 24px;
+  padding-bottom: 0;
+}
+
+.ar-icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.ar-upload-icon {
+  margin-right: 6px;
+}
+
+.ar-modal-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  padding: 8px;
+  border-radius: 50%;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ar-modal-close-btn:hover {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.ar-review-form {
+  padding: 24px;
+}
+
+.ar-form-group {
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.ar-form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #475569;
+  font-size: 0.875rem;
+  transition: color 0.2s ease;
+}
+
+/* Star Rating */
+.ar-star-rating {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.ar-star {
+  background: none;
+  border: none;
+  color: #e2e8f0;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ar-star:hover {
+  color: #fbbf24;
+  transform: scale(1.1);
+}
+
+.ar-star.ar-filled {
+  color: #f59e0b;
+}
+
+/* Input Fields */
+.ar-review-title-input,
+.ar-review-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+  background: white;
+  resize: vertical;
+}
+
+.ar-review-title-input:focus,
+.ar-review-textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.ar-review-textarea {
+  min-height: 100px;
+}
+
+/* Image Upload */
+.ar-upload-area {
+  border: 2px dashed #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  transition: all 0.2s ease;
+  background: #f8fafc;
+}
+
+.ar-upload-area:hover {
+  border-color: #3b82f6;
+  background: #f0f9ff;
+}
+
+.ar-file-upload-label {
+  cursor: pointer;
+  display: block;
+}
+
+.ar-file-input {
+  display: none;
+}
+
+.ar-url-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  margin-top: 12px;
+}
+
+.ar-or-divider {
+  margin: 12px 0;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+/* Image Preview */
+.ar-image-preview-container {
+  text-align: center;
+}
+
+.ar-image-wrapper {
+  display: inline-block;
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.ar-review-image-preview {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: opacity 0.3s ease;
+}
+
+.ar-btn-remove-image {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto;
+  transition: all 0.2s ease;
+}
+
+.ar-btn-remove-image:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+/* Submit Button */
+.ar-submit-btn {
+  background: #3b82f6;
+  color: white;
+  border: 2px solid #3b82f6;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: block;
+  width: 100%;
+}
+
+.ar-submit-btn:hover:not(:disabled) {
+  background: #2563eb;
+  border-color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.ar-submit-btn:disabled {
+  background: #94a3b8;
+  border-color: #94a3b8;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Loading Spinner */
+.ar-submit-btn.ar-loading {
+  pointer-events: none;
+}
+
+.ar-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: ar-spin 1s linear infinite;
+  display: inline-block;
+  margin-right: 8px;
+}
+
+/* Error Message */
+.ar-error-message {
+  background: #fef2f2;
+  color: #dc2626;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  border: 1px solid #fecaca;
+}
+
+/* Animations */
+@keyframes ar-fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ar-slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ar-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .ar-modal-container {
+    width: 95%;
+    margin: 20px;
+    border-radius: 16px;
+  }
+
+  .ar-review-form {
+    padding: 20px;
+  }
+
+  .ar-submit-btn {
+    width: 100%;
+  }
+}
